@@ -9,7 +9,7 @@ ARG TARGETOS TARGETARCH
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o /openrouter-bot/openrouter-bot
 
 # Final image
-FROM alpine:3.22
+FROM alpine:3.23.2
 WORKDIR /openrouter-bot
 # Copy config and langs
 COPY --from=build /openrouter-bot/config.yaml ./
